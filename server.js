@@ -56,7 +56,7 @@ const seminarRow=s=>{
   const book=paymentsReady(s)?btn('/register/'+s.id,'Book'):'<span class="btn disabled" aria-disabled="true" title="Η κράτηση θα ενεργοποιηθεί μετά την επιβεβαίωση της τιμής και της πληρωμής">Book</span>';
   return '<article class="seminar-row"><div class="course-date"><strong>'+e(d)+'</strong><span>'+e(month)+'</span><small>'+e(weekday)+'</small></div>'
     +'<div class="course-main"><h3><a href="/seminars/'+s.id+'">'+e(s.title)+'</a></h3>'
-    +'<div class="course-meta"><span>◷ 7 ΩΡΕΣ</span><span>▦ 1 ΗΜΕΡΑ</span><span>ΔΙΑ ΖΩΣΗΣ</span></div>'
+    +'<div class="course-meta"><span>◷ '+e(String(s.hours||'08:30–16:15').split(' · ')[0])+'</span><span>7 ΩΡΕΣ</span><span>1 ΗΜΕΡΑ</span><span>ΔΙΑ ΖΩΣΗΣ</span></div>'
     +'<div class="course-trainer">Εισηγητής: '+e(s.instructor||'Υπό επιβεβαίωση')+(s.hermes?' · Αριθμός ΑΝΑΔ/ΕΡΜΗΣ: '+e(s.hermes):'')+'</div></div>'
     +'<div class="course-costs"><div><strong>'+fee+'</strong><small>ΤΙΜΗ</small></div><div><strong>'+sub+'</strong><small>ΕΠΙΧΟΡΗΓΗΣΗ</small></div><div><strong>'+payable+'</strong><small>ΠΛΗΡΩΤΕΟ</small></div></div>'
     +'<div class="course-book">'+book+'<a class="course-enquire" href="#info'+s.id+'">Πληροφορίες</a></div></article>'+form(s);

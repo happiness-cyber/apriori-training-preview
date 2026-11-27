@@ -55,7 +55,7 @@ if(m==='POST'&&p==='/newsletter'){
   let x=await f(req),name=String(x.first_name||'').trim().slice(0,100),email=String(x.email||'').trim().toLowerCase().slice(0,180);
   if(!name||!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)||x.consent!=='yes')return send(res,page('Μη έγκυρη εγγραφή','<p>Συμπληρώστε όνομα, email και συγκατάθεση.</p>'),400);
   if(!brevoReady())return send(res,page('Newsletter υπό ενεργοποίηση','<p>Η εγγραφή δεν έχει αποθηκευτεί ή αποσταλεί. Η υπηρεσία newsletter θα ενεργοποιηθεί μετά τη σύνδεση του εταιρικού λογαριασμού Brevo.</p>'),503);
-  const payload={email,includeListIds:[Number(process.env.BREVO_LIST_ID)],templateId:Number(process.env.BREVO_DOI_TEMPLATE_ID),redirectionUrl:(process.env.PUBLIC_URL||'https://apriori-training-preview.onrender.com')+'/newsletter-confirmed',attributes:{FNAME:name}};
+  const payload={email,includeListIds:[Number(process.env.BREVO_LIST_ID)],templateId:Number(process.env.BREVO_DOI_TEMPLATE_ID),redirectionUrl:(process.env.PUBLIC_URL||'https://apriori-training-preview.onrender.com')+'/newsletter-confirmed',attributes:{FIRSTNAME:name}};
   let response;
   try{response=await fetch('https://api.brevo.com/v3/contacts/doubleOptinConfirmation',{method:'POST',headers:{'api-key':process.env.BREVO_API_KEY,'accept':'application/json','content-type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(10000)});}
   catch(error){console.error('Brevo DOI request failed:',error.name);return send(res,page('Προσωρινό πρόβλημα','<p>Δεν κατέστη δυνατή η αποστολή email επιβεβαίωσης. Δοκιμάστε ξανά αργότερα.</p>'),502)}

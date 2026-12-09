@@ -66,20 +66,23 @@ const tagPage2027=tag=>{
 };
 const greekMonths2027=['','ΙΑΝΟΥΑΡΙΟΥ','ΦΕΒΡΟΥΑΡΙΟΥ','ΜΑΡΤΙΟΥ','ΑΠΡΙΛΙΟΥ','ΜΑΪΟΥ','ΙΟΥΝΙΟΥ','ΙΟΥΛΙΟΥ','ΑΥΓΟΥΣΤΟΥ','ΣΕΠΤΕΜΒΡΙΟΥ','ΟΚΤΩΒΡΙΟΥ','ΝΟΕΜΒΡΙΟΥ','ΔΕΚΕΜΒΡΙΟΥ'];
 const greekWeekdays2027=['ΚΥΡΙΑΚΗ','ΔΕΥΤΕΡΑ','ΤΡΙΤΗ','ΤΕΤΑΡΤΗ','ΠΕΜΠΤΗ','ΠΑΡΑΣΚΕΥΗ','ΣΑΒΒΑΤΟ'];
+const greekMonthShort2027=['','ΙΑΝ','ΦΕΒ','ΜΑΡ','ΑΠΡ','ΜΑΪ','ΙΟΥΝ','ΙΟΥΛ','ΑΥΓ','ΣΕΠ','ΟΚΤ','ΝΟΕ','ΔΕΚ'];
+const greekMonthFull2027=['','Ιανουαρίου','Φεβρουαρίου','Μαρτίου','Απριλίου','Μαΐου','Ιουνίου','Ιουλίου','Αυγούστου','Σεπτεμβρίου','Οκτωβρίου','Νοεμβρίου','Δεκεμβρίου'];
+const greekWeekdayFull2027=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'];
 const courseDate2027=s=>{
  const m=/^2027-(\d{2})-(\d{2})$/.exec(String(s.date||''));
  if(!m)return {confirmed:false,day:'TBC',month:'ΗΜΕΡΟΜΗΝΙΑ',weekday:'',full:'Προς ανακοίνωση'};
  const month=Number(m[1]),day=Number(m[2]),date=new Date(Date.UTC(2027,month-1,day));
  if(month<1||month>12||date.getUTCMonth()!==month-1||date.getUTCDate()!==day)return {confirmed:false,day:'TBC',month:'ΗΜΕΡΟΜΗΝΙΑ',weekday:'',full:'Προς ανακοίνωση'};
  const weekday=greekWeekdays2027[date.getUTCDay()];
- return {confirmed:true,day:String(day),month:greekMonths2027[month],weekday,full:weekday.charAt(0)+weekday.slice(1).toLowerCase()+' '+day+' '+greekMonths2027[month].toLowerCase()+' 2027'};
+ return {confirmed:true,day:String(day),month:greekMonthShort2027[month],weekday,full:greekWeekdayFull2027[date.getUTCDay()]+' '+day+' '+greekMonthFull2027[month]+' 2027'};
 };
 const orderCourses2027=courses=>[...courses].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.catalogueNumber||999)-(b.catalogueNumber||999));
 const row2027=s=>{
   const link=coursePath(s),when=courseDate2027(s);
   return '<article class="seminar-row schedule-preview-row">'
     +'<div class="course-date"><strong'+(when.confirmed?'':' class="schedule-tbc"')+'>'+e(when.day)+'</strong><span>'+e(when.month)+'</span>'+(when.confirmed?'<small>'+e(when.weekday)+'</small>':'')+'</div>'
-    +'<div class="course-main"><h3><a href="'+link+'">'+e(s.title)+'</a></h3>'+tagLink2027(s)+'<div class="course-meta"><span>'+(when.confirmed?'Ημερομηνία σεμιναρίου: '+e(when.full):'Ημερομηνία προς ανακοίνωση')+'</span><span>Ώρες υπό ανακοίνωση</span></div></div>'
+    +'<div class="course-main"><h3><a href="'+link+'">'+e(s.title)+'</a></h3>'+tagLink2027(s)+'<div class="course-meta"><span>'+(when.confirmed?'Προγραμματισμένο σεμινάριο':'Ημερομηνία προς ανακοίνωση')+'</span><span>Ώρες υπό ανακοίνωση</span></div></div>'
     +'<div class="course-costs"><div><strong>—</strong><small>ΤΙΜΗ</small></div><div><strong>—</strong><small>ΕΠΙΧΟΡΗΓΗΣΗ</small></div><div><strong>—</strong><small>ΠΛΗΡΩΤΕΟ</small></div></div>'
     +'<div class="course-book">'+btn(link+'#interest','Εκδήλωση ενδιαφέροντος','alt')+'<a class="course-enquire" href="'+link+'">Πληροφορίες</a></div>'
     +'</article>'

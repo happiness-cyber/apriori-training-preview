@@ -185,6 +185,32 @@ http.createServer((req,res)=>{
  try{u=new URL(req.url,'http://local');}catch{return send(res,'Μη έγκυρο αίτημα',400);}
  return launchContext.run({host,pathname:u.pathname},async()=>{try{let p=u.pathname,m=req.method;
  const safeRead=m==='GET'||m==='HEAD';
+
+ // Staging-only Brevo campaign template review and source downloads.
+ if(host==='apriori-training-preview.onrender.com'&&m==='GET'&&p.startsWith('/review/newsletters')){
+   const previews={
+     '/review/newsletters/all':'apriori-2027-all-seminars.html',
+     '/review/newsletters/first10':'apriori-2027-first-10.html'
+   };
+   if(p==='/review/newsletters'){
+     return send(res,page('Apriori — Προεπισκόπηση newsletters 2027',
+       '<p class="section-intro">Δύο δοκιμαστικά HTML newsletters, μόνο για έλεγχο. Δεν έχει σταλεί ή ενεργοποιηθεί καμία καμπάνια Brevo.</p>'
+       +'<div class="cards"><article class="card"><span class="gold">ΕΠΙΛΟΓΗ 1</span><h2>Πλήρης κατάλογος</h2><p>47 σεμινάρια στις 6 θεματικές διαδρομές, με ημερομηνίες, διάρκεια και τιμές.</p><div class="actions">'+btn('/review/newsletters/all','Προβολή')+btn('/review/newsletters/all.html','HTML για Brevo','alt')+'</div></article>'
+       +'<article class="card"><span class="gold">ΕΠΙΛΟΓΗ 2</span><h2>Τα πρώτα 10</h2><p>Χρονολογική επιλογή των 10 πρώτων σεμιναρίων του 2027, με σύνδεσμο προς όλα τα υπόλοιπα.</p><div class="actions">'+btn('/review/newsletters/first10','Προβολή')+btn('/review/newsletters/first10.html','HTML για Brevo','alt')+'</div></article></div>'));
+   }
+   const downloading=p.endsWith('.html'),base=downloading?p.slice(0,-5):p;
+   const filename=previews[base];
+   if(filename){
+     const html=fs.readFileSync(path.join(__dirname,'emails',filename),'utf8');
+     if(downloading){
+       res.writeHead(200,{'Content-Type':'text/html;charset=utf-8','Content-Disposition':'attachment; filename="'+filename+'"','Cache-Control':'private, no-store','X-Robots-Tag':'noindex,nofollow','X-Content-Type-Options':'nosniff'});
+       return res.end(html);
+     }
+     return send(res,html);
+   }
+   return send(res,'Δεν βρέθηκε',404);
+ }
+
  if(host==='apriori.co'&&safeRead){res.writeHead(308,{Location:canonicalOrigin+p+u.search});return res.end();}
  if(m==='HEAD')m='GET';
  const decoded=(()=>{try{return decodeURIComponent(p).replace(/\/$/,'')||'/';}catch{return p;}})();

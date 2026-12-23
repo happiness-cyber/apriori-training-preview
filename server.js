@@ -199,7 +199,7 @@ http.createServer((req,res)=>{
        '<p class="section-intro">Δύο δοκιμαστικά HTML newsletters, μόνο για έλεγχο. Δεν έχει σταλεί ή ενεργοποιηθεί καμία καμπάνια Brevo.</p>'
        +'<div class="cards"><article class="card"><span class="gold">ΕΠΙΛΟΓΗ 1</span><h2>Πλήρης κατάλογος</h2><p>47 σεμινάρια στις 6 θεματικές διαδρομές, με ημερομηνίες, διάρκεια και τιμές.</p><div class="actions">'+btn('/review/newsletters/all','Προβολή')+btn('/review/newsletters/all.html','HTML για Brevo','alt')+'</div></article>'
        +'<article class="card"><span class="gold">ΕΠΙΛΟΓΗ 2</span><h2>Τα πρώτα 10</h2><p>Χρονολογική επιλογή των 10 πρώτων σεμιναρίων του 2027, με σύνδεσμο προς όλα τα υπόλοιπα.</p><div class="actions">'+btn('/review/newsletters/first10','Προβολή')+btn('/review/newsletters/first10.html','HTML για Brevo','alt')+'</div></article>'
-       +'<article class="card"><span class="gold">ΓΙΟΡΤΙΝΗ ΕΚΔΟΣΗ</span><h2>Χριστούγεννα &amp; 2027</h2><p>Όλα τα 47 σεμινάρια, με διακριτική γιορτινή σχεδίαση και ευχές για τη νέα χρονιά.</p><div class="actions">'+btn('/review/newsletters/christmas','Προβολή')+btn('/review/newsletters/christmas.html','HTML για Brevo','alt')+'</div></article></div>'));
+       +'<article class="card"><span class="gold">ΧΩΡΙΣ ΕΟΡΤΑΣΤΙΚΕΣ ΕΥΧΕΣ</span><h2>Ενημερωμένη έκδοση 2027</h2><p>Ο πλήρης κατάλογος 47 σεμιναρίων, χωρίς χριστουγεννιάτικες ή πρωτοχρονιάτικες ευχές.</p><div class="actions">'+btn('/review/newsletters/christmas','Προβολή')+btn('/review/newsletters/christmas.html','HTML για Brevo','alt')+'</div></article></div>'));
    }
    const downloading=p.endsWith('.html'),base=downloading?p.slice(0,-5):p;
    const filename=previews[base];

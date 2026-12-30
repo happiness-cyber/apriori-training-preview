@@ -30,8 +30,8 @@ for(const item of seminars){
   scheduled++;
  } else undated++;
 }
-assert.equal(scheduled,40,'Review scheduled seminar count against latest approved calendar');
-assert.equal(undated,27,'Review undated seminar count');
+assert.equal(scheduled,41,'Review scheduled seminar count against latest approved calendar');
+assert.equal(undated,26,'Review undated seminar count');
 for(const [id,hours,fullPrice,grant,net] of [
  ['manager-07',84,2100,1680,420],
  ['performance-17',30,750,600,150],
@@ -42,4 +42,9 @@ for(const [id,hours,fullPrice,grant,net] of [
  assert.ok(item,'Missing special programme: '+id);
  assert.deepEqual([item.trainingHours,item.priceEuro,item.anadFundingEuro,item.netEuro],[hours,fullPrice,grant,net]);
 }
-console.log('PASS: 67 seminar definitions across 6 paths, 40 dates, 27 pending dates, 20 new unconfirmed fees kept null.');
+const lifelong=seminars.find(x=>x.id==='manager-07');
+assert.deepEqual(lifelong.onlineDates,["2027-02-09","2027-02-11","2027-02-16","2027-02-18","2027-02-23","2027-02-25","2027-03-02","2027-03-04","2027-03-09","2027-03-11","2027-03-16","2027-03-18","2027-03-23","2027-03-26","2027-03-30","2027-04-02","2027-04-06","2027-04-08","2027-04-13","2027-04-15","2027-04-20","2027-04-22","2027-04-27","2027-04-29"]);
+assert.equal(lifelong.date,lifelong.onlineDates[0]);
+assert.equal(lifelong.onlineTime,'12:00–15:15');
+assert.equal(lifelong.inPersonMeetingsPending,2);
+console.log('PASS: 67 seminar definitions across 6 paths, 41 dates, 26 pending dates, 20 new unconfirmed fees kept null.');

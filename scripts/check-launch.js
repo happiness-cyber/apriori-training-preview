@@ -5,8 +5,8 @@ const groups=catalogue.groups||[];
 const seminars=groups.flatMap(g=>g.seminars||[]);
 const unique=new Set();
 assert.equal(groups.length,6,'Six seminar paths should remain present');
-assert.equal(seminars.length,67,'Expected 67 published 2027 seminar definitions');
-assert.equal(seminars.filter(x=>x.catalogueNumber>47).length,20);
+assert.equal(seminars.length,71,'Expected 71 published 2027 seminar definitions');
+assert.equal(seminars.filter(x=>x.catalogueNumber>47).length,24);
 let scheduled=0,undated=0;
 for(const item of seminars){
  assert.ok(typeof item.id==='string'&&item.id.length>0,'Missing seminar ID');
@@ -15,7 +15,7 @@ for(const item of seminars){
  assert.ok(item.title&&item.learningOutcomes?.length,'Missing title or learning outcomes: '+item.id);
  assert.ok(Number.isInteger(item.trainingHours)&&item.trainingHours>0,'Missing verified duration: '+item.id);
  if(item.catalogueNumber>47){
-  assert.equal(item.trainingHours,7);assert.equal(item.date,null);
+  assert.equal(item.trainingHours,7);if(item.catalogueNumber<=67)assert.equal(item.date,null);
   for(const key of ['priceEuro','anadFundingEuro','netEuro'])assert.equal(item[key],null,'New unconfirmed amount must remain null: '+item.id);
  }else{
   for(const key of ['priceEuro','anadFundingEuro','netEuro'])assert.ok(Number.isInteger(item[key])&&item[key]>=0,'Missing valid '+key+': '+item.id);
@@ -30,7 +30,7 @@ for(const item of seminars){
   scheduled++;
  } else undated++;
 }
-assert.equal(scheduled,41,'Review scheduled seminar count against latest approved calendar');
+assert.equal(scheduled,45,'Review scheduled seminar count against latest approved calendar');
 assert.equal(undated,26,'Review undated seminar count');
 for(const [id,hours,fullPrice,grant,net] of [
  ['manager-07',84,2100,1680,420],
@@ -47,4 +47,9 @@ assert.deepEqual(lifelong.onlineDates,["2027-02-09","2027-02-11","2027-02-16","2
 assert.equal(lifelong.date,lifelong.onlineDates[0]);
 assert.equal(lifelong.onlineTime,'12:00–15:15');
 assert.equal(lifelong.inPersonMeetingsPending,2);
-console.log('PASS: 67 seminar definitions across 6 paths, 41 dates, 26 pending dates, 20 new unconfirmed fees kept null.');
+for(const [id,date] of [["performance-31","2027-02-10"],["sales-04","2027-03-10"],["performance-32","2027-05-27"],["performance-33","2027-06-17"]]) {
+ const item=seminars.find(x=>x.id===id);
+ assert.equal(item.date,date);assert.equal(item.instructor,'Πόλυς Ξιναρής');assert.equal(item.durationIndicative,true);
+ assert.ok(item.description&&item.audience&&item.courseContent?.length&&item.method);
+}
+console.log('PASS: 71 seminar definitions across 6 paths, 45 dates, 26 pending dates, 24 unconfirmed fees kept null.');
